@@ -1,0 +1,262 @@
+<!doctype html>
+<html>
+  <head>
+    <!-- META & CONFIGURATION -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ALPINE JS (INTERACTIVITY) -->
+    <script src="//unpkg.com/alpinejs" defer></script>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <!-- BODY START -->
+  <body class="m-0 p-0 bg-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav
+      class="py-9 px-4 bg-slate-50 border-b border-slate-200"
+      x-data="{navOpen:true}"
+    >
+
+      <!-- NAV CONTAINER -->
+      <div class="container mx-auto">
+
+        <!-- NAV FLEX WRAPPER -->
+        <div class="flex justify-between items-center">
+
+          <!-- LOGO -->
+          <img
+            src="./asset/icons8-acura.svg"
+            alt="Acura"
+            class="w-7 order-1 sm:order-2"
+          />
+
+          <!-- HAMBURGER MENU (MOBILE ONLY) -->
+          <img
+            @click="navOpen=!navOpen"
+            src="./asset/icons8-menu.svg"
+            alt="menu"
+            class="w-6 order-2 sm:order-1 lg:hidden opacity-80"
+          />
+
+          <!-- DESKTOP MENU -->
+          <div class="order-2 hidden lg:block">
+            <ul class="flex gap-16">
+
+              <!-- MENU ITEM -->
+              <li class="text-slate-700 font-semibold text-sm hover:text-slate-900 transition-all duration-300">
+                <a href="">Home</a>
+              </li>
+
+              <li class="text-slate-700 font-semibold text-sm hover:text-slate-900 transition-all duration-300">
+                <a href="">News</a>
+              </li>
+
+              <li class="text-slate-700 font-semibold text-sm hover:text-slate-900 transition-all duration-300">
+                <a href="">Gallery</a>
+              </li>
+
+              <li class="text-slate-700 font-semibold text-sm hover:text-slate-900 transition-all duration-300">
+                <a href="">Contact</a>
+              </li>
+
+            </ul>
+          </div>
+
+          <!-- DESKTOP AUTH BUTTONS -->
+          <div class="order-3 hidden sm:block space-x-4">
+
+            <!-- LOGIN BUTTON -->
+            <button
+              class="grow border border-slate-400 text-slate-700 px-8 py-4 rounded-full text-sm hover:opacity-80 transition-all duration-300"
+            >
+              Login
+            </button>
+
+            <!-- SIGN UP BUTTON -->
+            <button
+              class="grow bg-slate-900 px-8 py-4 text-white rounded-full text-sm hover:opacity-90 transition-all duration-300"
+            >
+              Sign Up
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <div
+        x-show="navOpen"
+        x-data="{open:true}"
+        class="lg:hidden fixed bottom-0 right-0 left-0 bg-slate-900/90 backdrop-blur-md p-4 border-t border-slate-700"
+      >
+
+        <!-- MOBILE MENU ICON LIST -->
+        <ul class="flex justify-between">
+
+          <!-- MOBILE ITEM -->
+          <li>
+            <button class="flex justify-center flex-col items-center gap-1">
+              <ion-icon name="home-outline" class="text-2xl text-white"></ion-icon>
+              <span class="text-sm font-semibold text-white">Home</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="flex justify-center flex-col items-center gap-1">
+              <ion-icon name="newspaper-outline" class="text-2xl text-slate-400"></ion-icon>
+              <span class="text-sm font-semibold text-slate-400">News</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="flex justify-center flex-col items-center gap-1">
+              <ion-icon name="car-sport-outline" class="text-2xl text-slate-400"></ion-icon>
+              <span class="text-sm font-semibold text-slate-400">Gallery</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="flex justify-center flex-col items-center gap-1">
+              <ion-icon name="call-outline" class="text-2xl text-slate-400"></ion-icon>
+              <span class="text-sm font-semibold text-slate-400">Contact</span>
+            </button>
+          </li>
+
+          <!-- MORE TOGGLE BUTTON -->
+          <li>
+            <button
+              @click="open = !open"
+              class="flex justify-center flex-col items-center gap-1"
+            >
+              <ion-icon name="layers-outline" class="text-2xl text-slate-400"></ion-icon>
+              <span class="text-sm font-semibold text-slate-400">More</span>
+            </button>
+          </li>
+
+        </ul>
+
+        <!-- MOBILE POPUP BUTTONS -->
+        <div
+          x-show="open"
+          class="absolute bottom-24 bg-slate-800 left-1/2 -translate-x-1/2 flex gap-6 w-3/4 p-4 rounded-2xl shadow-md"
+        >
+
+          <!-- MOBILE LOGIN -->
+          <button
+            class="grow border border-slate-600 text-white px-6 py-3 rounded-full text-sm hover:opacity-80 transition-all duration-300"
+          >
+            Login
+          </button>
+
+          <!-- MOBILE SIGN UP -->
+          <button
+            class="grow bg-slate-900 px-6 py-3 text-white rounded-full text-sm hover:opacity-90 transition-all duration-300"
+          >
+            Sign Up
+          </button>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+      <!-- HERO SECTION -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- HERO TEXT CONTENT -->
+        <div class="space-y-6">
+          <h1 class="text-4xl lg:text-5xl font-semibold tracking-wide text-slate-900 leading-tight">
+            Precision Crafted Performance
+          </h1>
+
+          <p class="text-slate-600 text-base leading-relaxed max-w-lg">
+            Acura menghadirkan perpaduan antara teknologi, performa, dan desain modern.
+          </p>
+
+          <!-- HERO ACTION BUTTONS -->
+          <div class="flex gap-4">
+            <button class="bg-slate-900 text-white px-6 py-3 rounded-xl text-sm font-semibold tracking-wide hover:opacity-90 transition-all duration-300">
+              Explore Models
+            </button>
+
+            <button class="border border-slate-400 text-slate-700 px-6 py-3 rounded-xl text-sm font-semibold tracking-wide hover:opacity-80 transition-all duration-300">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- HERO IMAGE -->
+        <div class="relative">
+          <img
+            src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068"
+            alt="Acura Car"
+            class="w-full rounded-2xl shadow-md object-cover"
+          />
+        </div>
+
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section class="mt-24">
+
+        <!-- SECTION HEADER -->
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-semibold text-slate-900 tracking-wide">
+            Technology & Innovation
+          </h2>
+          <p class="text-slate-600 mt-3">
+            Dirancang untuk performa, keamanan, dan kenyamanan maksimal.
+          </p>
+        </div>
+
+        <!-- FEATURE GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- FEATURE CARD 1 -->
+          <div class="p-8 border border-slate-200 rounded-2xl hover:shadow-md transition-all duration-300">
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">
+              Turbocharged Engine
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Mesin bertenaga tinggi dengan efisiensi optimal.
+            </p>
+          </div>
+
+          <!-- FEATURE CARD 2 -->
+          <div class="p-8 border border-slate-200 rounded-2xl hover:shadow-md transition-all duration-300">
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">
+              Advanced Safety
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Sistem keamanan canggih untuk perlindungan maksimal.
+            </p>
+          </div>
+
+          <!-- FEATURE CARD 3 -->
+          <div class="p-8 border border-slate-200 rounded-2xl hover:shadow-md transition-all duration-300">
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">
+              Premium Interior
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Material berkualitas tinggi dan desain ergonomis.
+            </p>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- IONICONS SCRIPT -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+  </body>
+</html>
